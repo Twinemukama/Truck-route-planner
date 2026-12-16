@@ -1,0 +1,62 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
+
+:root {
+  font-family: 'DM Sans', sans-serif;
+  color: #172622;
+  background: #f3f6f4;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  --color-bg: #f3f6f4;
+  --color-panel: #ffffff;
+  --color-panel-raised: #fbfdfc;
+  --color-panel-soft: #f8faf9;
+  --color-border: rgba(35, 63, 54, 0.11);
+  --color-border-strong: rgba(35, 63, 54, 0.2);
+  --color-text: #172622;
+  --color-muted: #687a73;
+  --color-accent: #087f5b;
+  --color-accent-strong: #06684c;
+  --color-accent-ink: #ffffff;
+  --shadow-card: 0 18px 48px rgba(28, 54, 45, 0.075);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  min-width: 320px;
+  background: var(--color-bg);
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+  background: var(--color-bg);
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+button {
+  color: inherit;
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 3px solid rgba(8, 127, 91, 0.38);
+  outline-offset: 3px;
+}
+
+::selection {
+  color: #ffffff;
+  background: #087f5b;
+}
