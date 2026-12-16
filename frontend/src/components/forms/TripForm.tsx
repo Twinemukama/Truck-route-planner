@@ -32,6 +32,13 @@ function formatLocalDateTime(departure: Date) {
   return `${year}-${month}-${day}T${hours}:${minutes}`;
 }
 
+function getMinimumDepartureTime() {
+  const minimum = new Date();
+  minimum.setSeconds(0, 0);
+  minimum.setMinutes(minimum.getMinutes() + 1);
+  return minimum;
+}
+
 export default function TripForm({
   onSubmit,
   loading,
@@ -54,6 +61,11 @@ export default function TripForm({
       !interval
     ) {
       setFormError("Complete all trip details before analyzing routes.");
+      return;
+    }
+
+    if (new Date(departureTime).getTime() <= Date.now()) {
+      setFormError("Departure date and time must be in the future.");
       return;
     }
 
@@ -111,6 +123,7 @@ export default function TripForm({
         label="Departure date and time"
         placeholder="Choose departure time"
         leftSection={<CalendarClock size={16} aria-hidden="true" />}
+        minDate={getMinimumDepartureTime()}
         value={departureTime ? new Date(departureTime) : null}
         onChange={(value) => {
           setDepartureTime(
